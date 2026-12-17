@@ -1,239 +1,332 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SERAPHIM // Обитель Серафима</title>
-<link href="https://googleapis.com" rel="stylesheet">
-<style>
-:root{--ml:#e6e8ec;--mm:#c5c8cf;--md:#7d818a;--ink:#1b1d22;--ch:#2e3138;--gl:rgba(242,244,247,.74)}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{min-height:100vh;width:100%;overflow-x:hidden;font-family:'Space Mono',monospace;color:var(--ink);background:linear-gradient(180deg,var(--ml) 0%,var(--mm) 52%,var(--md) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.42;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
-.forest{position:fixed;bottom:0;left:-5%;width:110%;height:78vh;z-index:1;pointer-events:none;opacity:.32;filter:blur(3px);background-repeat:repeat-x;background-position:bottom;background-size:480px 100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 500 500'%3E%3Cg fill='%232e3138'%3E%3Cpolygon points='110,65 40,260 82,260 30,395 78,395 20,500 200,500 142,395 190,395 138,260 180,260'/%3E%3Cpolygon points='380,30 305,245 352,245 290,390 345,390 285,500 475,500 415,390 470,390 408,245 455,245'/%3E%3C/g%3E%3C/svg%3E")}
-.fog{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.78) 0%,rgba(218,221,227,.28) 60%,rgba(90,94,104,.45) 100%);animation:fp 9s ease-in-out infinite alternate}
-@keyframes fp{0%{opacity:.85}100%{opacity:1}}
-#sky{position:fixed;inset:0;z-index:4;pointer-events:none}
-.sacred{position:fixed;inset:0;z-index:3;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.r1{position:absolute;width:640px;height:640px;border-radius:50%;border:1px solid rgba(27,29,34,.16);animation:sp 55s linear infinite}
-.r2{position:absolute;width:460px;height:460px;border-radius:50%;border:1px dashed rgba(27,29,34,.25);animation:sr 38s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-@keyframes sr{to{transform:rotate(-360deg)}}
-.wings{position:fixed;width:100%;max-width:1060px;z-index:5;pointer-events:none;display:flex;justify-content:space-between;padding:0 12px;opacity:.28;animation:wf 5.5s ease-in-out infinite}
-.wings svg{width:320px;height:auto;stroke:var(--ink);fill:rgba(255,255,255,.35);stroke-width:1.2}
-.wr{transform:scaleX(-1)}
-@keyframes wf{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.03)}}
-.marq{position:fixed;top:0;left:0;width:100%;z-index:30;border-bottom:1px solid var(--ink);background:rgba(238,240,244,.88);backdrop-filter:blur(8px);padding:6px 0;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
-.marq span{display:inline-block;padding-left:100%;animation:mq 24s linear infinite}
-@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
-.mono{position:relative;z-index:15;width:100%;max-width:460px;margin:54px 16px 36px;border:1.5px solid var(--ink);background:var(--gl);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(27,29,34,.24),inset 0 0 0 4px rgba(255,255,255,.45)}
-.tbar{display:flex;justify-content:space-between;align-items:center;padding:9px 16px;border-bottom:1px solid var(--ink);font-size:.7rem;letter-spacing:.14em;font-weight:700}
-.hero{padding:26px 20px 22px;text-align:center;border-bottom:1px solid var(--ink)}
-.halo{display:inline-block;width:68px;height:16px;border-radius:50%;border:1.5px solid var(--ink);box-shadow:0 0 16px rgba(255,255,255,.95);margin-bottom:12px;animation:hb 3.8s ease-in-out infinite}
-@keyframes hb{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-h1{font-family:'Cinzel',serif;font-weight:700;font-size:clamp(1.7rem,5.5vw,2.35rem);letter-spacing:.07em;line-height:1.15;text-transform:uppercase;text-shadow:0 2px 12px rgba(255,255,255,.9)}
-.tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:1.2rem;letter-spacing:.08em;margin-top:8px;color:var(--ch)}
-.dos{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--ink)}
-.dc{padding:13px 8px;text-align:center;border-right:1px solid var(--ink)}
-.dc:last-child{border-right:none}
-.dk{display:block;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#545863;margin-bottom:3px}
-.dv{font-family:'Cormorant Garamond',serif;font-size:1.22rem;font-weight:600}
-.lh{padding:8px 16px;border-bottom:1px solid var(--ink);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;text-align:center;background:var(--ink);color:#f2f4f7;font-weight:700}
-.links{display:flex;flex-direction:column}
-.li{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid rgba(27,29,34,.22);text-decoration:none;color:var(--ink);background:transparent;cursor:pointer;transition:.22s ease;font-family:'Space Mono',monospace;width:100%;text-align:left;border-left:none;border-right:none;border-top:none}
-.li:last-child{border-bottom:none}
-.li:hover{background:var(--ink);color:#f2f4f7;padding-left:24px}
-.ll{display:flex;align-items:center;gap:12px}
-.ln{font-size:.7rem;opacity:.55}
-.lname{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;opacity:.75}
-.lval{font-size:.94rem;font-weight:700;letter-spacing:.02em}
-.lar{font-size:1rem;transition:.2s}
-.li:hover .lar{transform:translateX(4px)}
-.seal{padding:11px 16px;border-top:1px solid var(--ink);text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.98rem;letter-spacing:.08em;color:var(--ch)}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#f2f4f7;border:1px solid rgba(255,255,255,.4);padding:10px 22px;font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:0;pointer-events:none;z-index:100;transition:.25s;box-shadow:0 10px 25px rgba(0,0,0,.25)}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-@media(max-width:600px){.wings{opacity:.18}.wings svg{width:180px}.dv{font-size:1.05rem}.li{padding:13px 14px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SERAPHIM // PLAYER CARD</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090b10;
+      --card: #111520;
+      --card-hover: #171d2c;
+      --border: #222b3d;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --green: #10b981;
+      --text: #f1f5f9;
+      --muted: #8b9bb4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12), transparent 55%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .hud-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 25px var(--accent-glow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hud-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1.5px;
+      margin-bottom: 18px;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .nickname {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .nickname span {
+      color: var(--accent);
+    }
+
+    .bio-quote {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .stat-val {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .item:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+    }
+
+    .item-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .item-right {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .item:hover .item-right {
+      color: #fff;
+    }
+
+    .footer {
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.6;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--accent);
+      color: #06101c;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
 </head>
 <body>
-<div class="grain"></div>
-<div class="forest"></div>
-<div class="fog"></div>
-<canvas id="sky"></canvas>
-<div class="marq"><span>✦ SANCTUARY OF SERAPHIM ✦ СРЕДИ ТУМАНА И БЕЛЫХ ОБЛАКОВ ✦ КИРИЛЛ // 14 // РОССИЯ ✦ ANGELIC ARCHIVE №001 ✦</span></div>
-<div class="sacred"><div class="r1"></div><div class="r2"></div></div>
-<div class="wings">
-  <svg viewBox="0 0 200 320"><path d="M190,40 C130,10 50,30 15,90 C55,85 85,95 105,115 C60,115 25,135 10,175 C50,165 85,170 110,185 C65,190 35,215 25,250 C65,235 100,235 125,245 C90,260 65,285 60,310 C115,285 160,235 190,150 Z"/></svg>
-  <svg class="wr" viewBox="0 0 200 320"><path d="M190,40 C130,10 50,30 15,90 C55,85 85,95 105,115 C60,115 25,135 10,175 C50,165 85,170 110,185 C65,190 35,215 25,250 C65,235 100,235 125,245 C90,260 65,285 60,310 C115,285 160,235 190,150 Z"/></svg>
-</div>
-<main class="mono">
-  <div class="tbar"><span>NO. 001 // BIO</span><span>🪽 SERAPHIM</span></div>
-  <header class="hero">
-    <div class="halo"></div>
-    <h1>Обитель Серафима</h1>
-    <p class="tag">«среди тумана и белых облаков»</p>
-  </header>
-  <section class="dos">
-    <div class="dc"><span class="dk">Имя</span><span class="dv">Кирилл</span></div>
-    <div class="dc"><span class="dk">Возраст</span><span class="dv">14 лет</span></div>
-    <div class="dc"><span class="dk">Локация</span><span class="dv">Россия</span></div>
-  </section>
-  <div class="lh">✦ Каналы связи и игры ✦</div>
-  <nav class="links">
-    <a class="li" href="https://t.me" target="_blank" rel="noopener"><div class="ll"><span class="ln">01</span><div><div class="lname">Telegram</div><div class="lval">@s3raphimka</div></div></div><span class="lar">↗</span></a>
-    <a class="li" href="https://tiktok.com" target="_blank" rel="noopener"><div class="ll"><span class="ln">02</span><div><div class="lname">TikTok</div><div class="lval">@seraph1mo4ka</div></div></div><span class="lar">↗</span></a>
-    <button class="li" type="button" data-copy="755308899" data-msg="UID GENSHIN СКОПИРОВАН"><div class="ll"><span class="ln">03</span><div><div class="lname">Genshin Impact</div><div class="lval">755308899</div></div></div><span class="lar">❐</span></button>
-    <button class="li" type="button" data-copy="tgs3rapfimka" data-msg="ТЕГ BRAWL STARS СКОПИРОВАН"><div class="ll"><span class="ln">04</span><div><div class="lname">Brawl Stars</div><div class="lval">tgs3rapfimka</div></div></div><span class="lar">❐</span></button>
-  </nav>
-  <div class="seal">† MEMENTO MORI // IN NOMINE LUCIS †</div>
-</main>
-<div class="toast" id="t">СКОПИРОВАНО</div>
-<script>
-const t=document.getElementById('t');let m;
-function s(x){t.textContent=x;t.classList.add('show');clearTimeout(m);m=setTimeout(()=>t.classList.remove('show'),2000)}
-document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const v=b.dataset.copy,g=b.dataset.msg;try{await navigator.clipboard.writeText(v);s(g)}catch{const i=document.createElement('input');i.value=v;document.body.appendChild(i);i.select();document.execCommand('copy');document.body.removeChild(i);s(g)}}));
-const c=document.getElementById('sky'),ctx=c.getContext('2d');let w,h,it=[];
-function rz(){w=c.width=window.innerWidth;h=c.height=window.innerHeight}window.addEventListener('resize',rz);rz();
-  
-.wing-bg{
-  position:fixed;inset:0;z-index:3;pointer-events:none;
-  display:flex;align-items:center;justify-content:center;opacity:.22;
-  animation:pulseWing 6s ease-in-out infinite;
-}
-.wing-bg svg{width:min(92vw,760px);height:auto;stroke:#16181d;fill:rgba(255,255,255,.4);stroke-width:1.2}
-@keyframes pulseWing{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-.panel{
-  position:relative;z-index:10;width:100%;max-width:520px;
-  background:rgba(248,249,251,.76);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border:2px solid #16181d;box-shadow:10px 10px 0 #16181d;padding:30px 24px;
-}
-.head{text-align:center;border-bottom:1.5px solid #16181d;padding-bottom:22px;margin-bottom:20px}
-.halo{
-  width:84px;height:20px;border-radius:50%;border:2px solid #16181d;
-  margin:0 auto 14px;box-shadow:0 0 18px #fff;animation:bob 3.5s ease-in-out infinite;
-}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-h1{font-family:'Cinzel',serif;font-weight:800;font-size:clamp(1.9rem,6vw,2.7rem);letter-spacing:.06em;text-transform:uppercase}
-.motto{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;margin-top:8px;color:#353942}
-.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
-.box{border:1.5px solid #16181d;padding:12px 6px;text-align:center;background:rgba(255,255,255,.55)}
-.box span{display:block;font-size:.68rem;opacity:.65;text-transform:uppercase}
-.box b{font-family:'Cormorant Garamond',serif;font-size:1.3rem}
-.list{display:flex;flex-direction:column;gap:12px}
-.act{
-  display:flex;justify-content:space-between;align-items:center;
-  width:100%;padding:16px 18px;border:1.5px solid #16181d;
-  background:#fff;color:#16181d;text-decoration:none;font-family:inherit;
-  font-size:1rem;font-weight:700;cursor:pointer;transition:.18s;
-}
-.act:hover{background:#16181d;color:#fff;transform:translate(-3px,-3px);box-shadow:5px 5px 0 rgba(22,24,29,.35)}
-.act small{font-weight:400;font-size:.78rem;opacity:.75;display:block}
-.note{
-  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
-  background:#16181d;color:#fff;padding:10px 24px;font-size:.8rem;letter-spacing:.12em;
-  opacity:0;pointer-events:none;z-index:99;transition:.25s;
-}
-.note.on{opacity:1;transform:translateX(-50%) translateY(0)}
-</style>
-</head>
-  .wing-bg{
-  position:fixed;inset:0;z-index:3;pointer-events:none;
-  display:flex;align-items:center;justify-content:center;opacity:.22;
-  animation:pulseWing 6s ease-in-out infinite;
-}
-.wing-bg svg{width:min(92vw,760px);height:auto;stroke:#16181d;fill:rgba(255,255,255,.4);stroke-width:1.2}
-@keyframes pulseWing{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-.panel{
-  position:relative;z-index:10;width:100%;max-width:520px;
-  background:rgba(248,249,251,.76);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border:2px solid #16181d;box-shadow:10px 10px 0 #16181d;padding:30px 24px;
-}
-.head{text-align:center;border-bottom:1.5px solid #16181d;padding-bottom:22px;margin-bottom:20px}
-.halo{
-  width:84px;height:20px;border-radius:50%;border:2px solid #16181d;
-  margin:0 auto 14px;box-shadow:0 0 18px #fff;animation:bob 3.5s ease-in-out infinite;
-}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-h1{font-family:'Cinzel',serif;font-weight:800;font-size:clamp(1.9rem,6vw,2.7rem);letter-spacing:.06em;text-transform:uppercase}
-.motto{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;margin-top:8px;color:#353942}
-.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
-.box{border:1.5px solid #16181d;padding:12px 6px;text-align:center;background:rgba(255,255,255,.55)}
-.box span{display:block;font-size:.68rem;opacity:.65;text-transform:uppercase}
-.box b{font-family:'Cormorant Garamond',serif;font-size:1.3rem}
-.list{display:flex;flex-direction:column;gap:12px}
-.act{
-  display:flex;justify-content:space-between;align-items:center;
-  width:100%;padding:16px 18px;border:1.5px solid #16181d;
-  background:#fff;color:#16181d;text-decoration:none;font-family:inherit;
-  font-size:1rem;font-weight:700;cursor:pointer;transition:.18s;
-}
-.act:hover{background:#16181d;color:#fff;transform:translate(-3px,-3px);box-shadow:5px 5px 0 rgba(22,24,29,.35)}
-.act small{font-weight:400;font-size:.78rem;opacity:.75;display:block}
-.note{
-  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
-  background:#16181d;color:#fff;padding:10px 24px;font-size:.8rem;letter-spacing:.12em;
-  opacity:0;pointer-events:none;z-index:99;transition:.25s;
-}
-.note.on{opacity:1;transform:translateX(-50%) translateY(0)}
-</style>
-</head>
-  <body>
-<div class="grain"></div>
-<div class="trees"></div>
-<canvas id="fx"></canvas>
-<div class="wing-bg">
-  <svg viewBox="0 0 400 220"><path d="M195,110 C150,20 60,10 10,60 C55,65 90,85 110,105 C65,100 30,115 15,150 C60,145 95,155 120,170 C80,175 50,195 45,215 C95,205 145,175 195,130 M205,110 C250,20 340,10 390,60 C345,65 310,85 290,105 C335,100 370,115 385,150 C340,145 305,155 280,170 C320,175 350,195 355,215 C305,205 255,175 205,130"/></svg>
-</div>
-<main class="panel">
-  <div class="head">
-    <div class="halo"></div>
-    <h1>Обитель Серафима</h1>
-    <p class="motto">«среди тумана и белых облаков»</p>
+
+  <div class="hud-card">
+    <div class="top-bar">
+      <span>ID // 001</span>
+      <div class="status"><span class="dot"></span> ONLINE</div>
+    </div>
+
+    <h1 class="nickname">SERAPHIM<span>_</span></h1>
+    <p class="bio-quote">среди тумана и белых облаков</p>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label">Имя</div>
+        <div class="stat-val">Кирилл</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Возраст</div>
+        <div class="stat-val">14 лет</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Регион</div>
+        <div class="stat-val">RU</div>
+      </div>
+    </div>
+
+    <div class="section-title">// Socials</div>
+    <div class="list">
+      <a class="item" href="https://t.me" target="_blank" rel="noopener">
+        <div class="item-left">
+          <span class="badge">TG</span>
+          <span class="item-name">Telegram</span>
+        </div>
+        <div class="item-right">@s3raphimka ↗</div>
+      </a>
+
+      <a class="item" href="https://tiktok.com" target="_blank" rel="noopener">
+        <div class="item-left">
+          <span class="badge">TT</span>
+          <span class="item-name">TikTok</span>
+        </div>
+        <div class="item-right">@seraph1mo4ka ↗</div>
+      </a>
+    </div>
+
+    <div class="section-title">// Game IDs (нажми чтобы скопировать)</div>
+    <div class="list">
+      <div class="item" onclick="copyText('755308899', 'Genshin UID')">
+        <div class="item-left">
+          <span class="badge">GI</span>
+          <span class="item-name">Genshin Impact</span>
+        </div>
+        <div class="item-right">755308899 ❐</div>
+      </div>
+
+      <div class="item" onclick="copyText('tgs3rapfimka', 'Brawl Stars ID')">
+        <div class="item-left">
+          <span class="badge">BS</span>
+          <span class="item-name">Brawl Stars</span>
+        </div>
+        <div class="item-right">tgs3rapfimka ❐</div>
+      </div>
+    </div>
+
+    <div class="footer">IN NOMINE LUCIS // 2026</div>
   </div>
-  <div class="meta">
-    <div class="box"><span>Имя</span><b>Кирилл</b></div>
-    <div class="box"><span>Возраст</span><b>14</b></div>
-    <div class="box"><span>Страна</span><b>Россия</b></div>
-  </div>
-  <div class="list">
-    <a class="act" href="https://t.me" target="_blank" rel="noopener">
-      <div><small>TELEGRAM</small>@s3raphimka</div><span>↗</span>
-    </a>
-    <a class="act" href="https://tiktok.com" target="_blank" rel="noopener">
-      <div><small>TIKTOK</small>@seraph1mo4ka</div><span>↗</span>
-    </a>
-    <button class="act" type="button" data-c="755308899" data-m="UID GENSHIN СКОПИРОВАН">
-      <div><small>GENSHIN IMPACT</small>755308899</div><span>❐</span>
-    </button>
-    <button class="act" type="button" data-c="tgs3rapfimka" data-m="ТЕГ BRAWL STARS СКОПИРОВАН">
-      <div><small>BRAWL STARS</small>tgs3rapfimka</div><span>❐</span>
-    </button>
-  </div>
-</main>
-<div class="note" id="nt">СКОПИРОВАНО</div>
-<script>
-const nt=document.getElementById('nt');let tm;
-function msg(x){nt.textContent=x;nt.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>nt.classList.remove('on'),2000)}
-document.querySelectorAll('[data-c]').forEach(el=>el.addEventListener('click',async()=>{
-  const v=el.dataset.c,m=el.dataset.m;
-  try{await navigator.clipboard.writeText(v);msg(m)}
-  catch{const i=document.createElement('input');i.value=v;document.body.appendChild(i);i.select();document.execCommand('copy');document.body.removeChild(i);msg(m)}
-}));
-const cv=document.getElementById('fx'),cx=cv.getContext('2d');let W,H,pts=[];
-function sz(){W=cv.width=innerWidth;H=cv.height=innerHeight}addEventListener('resize',sz);sz();
-for(let i=0;i<24;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vy:.4+Math.random()*.8,a:Math.random()*6.28,va:(Math.random()-.5)*.02,s:8+Math.random()*12});
-function loop(){
-  cx.clearRect(0,0,W,H);
-  pts.forEach(p=>{
-    p.y+=p.vy;p.x+=Math.sin(p.y*.015)*.45;p.a+=p.va;
-    if(p.y>H+25){p.y=-25;p.x=Math.random()*W}
-    cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.globalAlpha=.45;
-    cx.beginPath();cx.moveTo(-p.s,0);cx.quadraticCurveTo(0,-p.s*.4,p.s,0);cx.quadraticCurveTo(0,p.s*.4,-p.s,0);
-    cx.fillStyle='#fff';cx.fill();cx.strokeStyle='#16181d';cx.lineWidth=.9;cx.stroke();cx.restore();
-  });
-  requestAnimationFrame(loop);
-}
-loop();
-</script>
+
+  <div class="toast" id="toast">Скопировано!</div>
+
+  <script>
+    function copyText(text, label) {
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        toast.textContent = label + ' скопирован: ' + text;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+      });
+    }
+  </script>
+
 </body>
 </html>
