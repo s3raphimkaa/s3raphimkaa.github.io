@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SERAPHIM // PLAYER CARD</title>
+  <title>SERAPHIM // Обитель в тумане</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg: #090b10;
-      --card: #111520;
-      --card-hover: #171d2c;
-      --border: #222b3d;
-      --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.25);
-      --green: #10b981;
-      --text: #f1f5f9;
-      --muted: #8b9bb4;
+      --bg-top: #e8eaed;
+      --bg-mid: #cfd4da;
+      --bg-bot: #9aa1aa;
+      --ink: #1e2126;
+      --ink-soft: #4e545e;
+      --ink-faint: #757d8a;
+      --glass: rgba(255, 255, 255, 0.42);
+      --glass-hover: rgba(255, 255, 255, 0.72);
+      --border: rgba(255, 255, 255, 0.65);
+      --shadow: 0 12px 35px rgba(30, 33, 38, 0.08);
     }
 
     * {
@@ -27,306 +28,364 @@
     }
 
     body {
-      background-color: var(--bg);
-      background-image: 
-        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12), transparent 55%),
-        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 100% 100%, 32px 32px, 32px 32px;
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
       min-height: 100vh;
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bot) 100%);
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 20px;
-    }
-
-    .hud-card {
-      width: 100%;
-      max-width: 440px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 25px var(--accent-glow);
+      padding: 40px 20px;
       position: relative;
-      overflow: hidden;
+      overflow-x: hidden;
     }
 
-    .hud-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
+    /* Силуэты туманного леса на фоне */
+    .mist-trees {
+      position: fixed;
+      bottom: 0;
       left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      width: 100%;
+      height: 55vh;
+      background: 
+        radial-gradient(ellipse at 20% 100%, rgba(75, 82, 92, 0.25) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 100%, rgba(60, 66, 75, 0.3) 0%, transparent 65%),
+        linear-gradient(to top, rgba(88, 95, 105, 0.35), transparent);
+      pointer-events: none;
+      z-index: 0;
     }
 
-    .top-bar {
+    /* Лёгкий туманный ореол */
+    .halo-glow {
+      position: fixed;
+      top: -10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Контейнер без тяжёлых рамок */
+    .sanctuary {
+      width: 100%;
+      max-width: 480px;
+      position: relative;
+      z-index: 2;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 1.5px;
-      margin-bottom: 18px;
-    }
-
-    .status {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--green);
-      font-weight: 600;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      background: var(--green);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--green);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
-    }
-
-    .nickname {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-
-    .nickname span {
-      color: var(--accent);
-    }
-
-    .bio-quote {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 20px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    .stat-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
       text-align: center;
     }
 
-    .stat-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      color: var(--muted);
+    /* Верхняя печать */
+    .archive-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      letter-spacing: 4px;
       text-transform: uppercase;
-      margin-bottom: 4px;
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+      opacity: 0.85;
     }
 
-    .stat-val {
-      font-size: 14px;
-      font-weight: 700;
+    /* Нимб и крылья вокруг имени */
+    .angel-header {
+      position: relative;
+      margin-bottom: 14px;
+      width: 100%;
     }
 
-    .section-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--accent);
-      letter-spacing: 1.5px;
-      margin-bottom: 10px;
-      text-transform: uppercase;
+    .halo-ring {
+      width: 54px;
+      height: 14px;
+      border: 1.5px solid rgba(45, 50, 58, 0.45);
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.9);
+      animation: floatHalo 4s ease-in-out infinite;
     }
 
-    .list {
+    @keyframes floatHalo {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .title-wings {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .wing-line {
+      height: 1px;
+      flex: 1;
+      max-width: 75px;
+      background: linear-gradient(90deg, transparent, rgba(45, 50, 58, 0.4));
+    }
+
+    .wing-line.right {
+      background: linear-gradient(270deg, transparent, rgba(45, 50, 58, 0.4));
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-shadow: 0 2px 15px rgba(255, 255, 255, 0.9);
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 19px;
+      color: var(--ink-soft);
       margin-bottom: 22px;
     }
 
-    .item {
-      display: flex;
-      justify-content: space-between;
+    /* Строка с инфой в виде воздушных тегов */
+    .meta-pill {
+      display: inline-flex;
       align-items: center;
-      background: rgba(255, 255, 255, 0.02);
+      gap: 12px;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      text-decoration: none;
-      color: var(--text);
-      transition: all 0.2s ease;
-      cursor: pointer;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      box-shadow: var(--shadow);
+      margin-bottom: 34px;
     }
 
-    .item:hover {
-      background: var(--card-hover);
-      border-color: var(--accent);
-      transform: translateY(-2px);
+    .meta-pill span {
+      color: var(--ink);
+      font-weight: 500;
     }
 
-    .item-left {
+    .divider-star {
+      color: var(--ink-faint);
+      font-size: 10px;
+    }
+
+    /* Секции без единой коробки */
+    .section-group {
+      width: 100%;
+      margin-bottom: 26px;
+    }
+
+    .section-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
     }
 
-    .badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 7px;
-      border-radius: 6px;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--accent);
+    .section-label::before,
+    .section-label::after {
+      content: "✦";
+      font-size: 9px;
+      opacity: 0.6;
     }
 
-    .item-name {
+    /* Воздушные стеклянные плашки */
+    .feather-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .feather-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 14px 20px;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--ink);
+      box-shadow: var(--shadow);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .feather-btn:hover {
+      background: var(--glass-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(30, 33, 38, 0.12), 0 0 20px rgba(255, 255, 255, 0.8);
+    }
+
+    .btn-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .roman-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--ink-faint);
+      width: 22px;
+      text-align: left;
+    }
+
+    .btn-title {
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 500;
+      letter-spacing: 0.3px;
     }
 
-    .item-right {
-      font-family: 'JetBrains Mono', monospace;
+    .btn-value {
       font-size: 13px;
-      color: var(--muted);
+      color: var(--ink-soft);
       display: flex;
       align-items: center;
       gap: 8px;
+      transition: color 0.2s;
     }
 
-    .item:hover .item-right {
-      color: #fff;
+    .feather-btn:hover .btn-value {
+      color: var(--ink);
     }
 
-    .footer {
-      text-align: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--muted);
-      opacity: 0.6;
-      padding-top: 6px;
-      border-top: 1px solid var(--border);
+    /* Нижняя латинская подпись */
+    .motto {
+      margin-top: 14px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      letter-spacing: 3.5px;
+      color: rgba(30, 33, 38, 0.65);
+      text-transform: uppercase;
     }
 
+    /* Уведомление о копировании */
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 28px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--accent);
-      color: #06101c;
-      font-family: 'JetBrains Mono', monospace;
+      transform: translateX(-50%) translateY(15px);
+      background: rgba(30, 33, 38, 0.88);
+      backdrop-filter: blur(8px);
+      color: #f3f4f6;
       font-size: 12px;
-      font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 8px;
+      letter-spacing: 0.5px;
+      padding: 10px 20px;
+      border-radius: 999px;
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s ease;
-      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4);
+      z-index: 10;
     }
 
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* Падающие перья на фоне */
+    .feather-particle {
+      position: fixed;
+      top: -20px;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 14px;
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-5vh) rotate(0deg) translateX(0);
+        opacity: 0;
+      }
+      15% { opacity: 0.8; }
+      85% { opacity: 0.6; }
+      100% {
+        transform: translateY(105vh) rotate(240deg) translateX(35px);
+        opacity: 0;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <div class="hud-card">
-    <div class="top-bar">
-      <span>ID // 001</span>
-      <div class="status"><span class="dot"></span> ONLINE</div>
+  <div class="halo-glow"></div>
+  <div class="mist-trees"></div>
+
+  <main class="sanctuary">
+    <div class="archive-mark">Sanctuary · № 001</div>
+
+    <header class="angel-header">
+      <div class="halo-ring"></div>
+      <div class="title-wings">
+        <span class="wing-line"></span>
+        <h1>Seraphim</h1>
+        <span class="wing-line right"></span>
+      </div>
+    </header>
+
+    <p class="subtitle">«среди тумана и белых облаков»</p>
+
+    <div class="meta-pill">
+      <span>Кирилл</span>
+      <span class="divider-star">✦</span>
+      <span>14 лет</span>
+      <span class="divider-star">✦</span>
+      <span>Россия</span>
     </div>
 
-    <h1 class="nickname">SERAPHIM<span>_</span></h1>
-    <p class="bio-quote">среди тумана и белых облаков</p>
+    <section class="section-group">
+      <div class="section-label">Каналы связи</div>
+      <div class="feather-links">
+        <a class="feather-btn" href="https://t.me" target="_blank" rel="noopener">
+          <div class="btn-left">
+            <span class="roman-num">I.</span>
+            <span class="btn-title">Telegram</span>
+          </div>
+          <div class="btn-value">@s3raphimka ↗</div>
+        </a>
 
-    <div class="stats-grid">
-      <div class="stat-box">
-        <div class="stat-label">Имя</div>
-        <div class="stat-val">Кирилл</div>
+        <a class="feather-btn" href="https://tiktok.com" target="_blank" rel="noopener">
+          <div class="btn-left">
+            <span class="roman-num">II.</span>
+            <span class="btn-title">TikTok</span>
+          </div>
+          <div class="btn-value">@seraph1mo4ka ↗</div>
+        </a>
       </div>
-      <div class="stat-box">
-        <div class="stat-label">Возраст</div>
-        <div class="stat-val">14 лет</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">Регион</div>
-        <div class="stat-val">RU</div>
-      </div>
-    </div>
+    </section>
 
-    <div class="section-title">// Socials</div>
-    <div class="list">
-      <a class="item" href="https://t.me" target="_blank" rel="noopener">
-        <div class="item-left">
-          <span class="badge">TG</span>
-          <span class="item-name">Telegram</span>
+    <section class="section-group">
+      <div class="section-label">Игровые миры</div>
+      <div class="feather-links">
+        <div class="feather-btn" onclick="copyID('755308899', 'Genshin UID')">
+          <div class="btn-left">
+            <span class="roman-num">III.</span>
+            <span class="btn-title">Genshin Impact</span>
+          </div>
+          <div class="btn-value">755308899 ❐</div>
         </div>
-        <div class="item-right">@s3raphimka ↗</div>
-      </a>
 
-      <a class="item" href="https://tiktok.com" target="_blank" rel="noopener">
-        <div class="item-left">
-          <span class="badge">TT</span>
-          <span class="item-name">TikTok</span>
-        </div>
-        <div class="item-right">@seraph1mo4ka ↗</div>
-      </a>
-    </div>
-
-    <div class="section-title">// Game IDs (нажми чтобы скопировать)</div>
-    <div class="list">
-      <div class="item" onclick="copyText('755308899', 'Genshin UID')">
-        <div class="item-left">
-          <span class="badge">GI</span>
-          <span class="item-name">Genshin Impact</span>
-        </div>
-        <div class="item-right">755308899 ❐</div>
-      </div>
-
-      <div class="item" onclick="copyText('tgs3rapfimka', 'Brawl Stars ID')">
-        <div class="item-left">
-          <span class="badge">BS</span>
-          <span class="item-name">Brawl Stars</span>
-        </div>
-        <div class="item-right">tgs3rapfimka ❐</div>
-      </div>
-    </div>
-
-    <div class="footer">IN NOMINE LUCIS // 2026</div>
-  </div>
-
-  <div class="toast" id="toast">Скопировано!</div>
-
-  <script>
-    function copyText(text, label) {
-      navigator.clipboard.writeText(text).then(() => {
-        const toast = document.getElementById('toast');
-        toast.textContent = label + ' скопирован: ' + text;
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2200);
-      });
-    }
-  </script>
-
-</body>
-</html>
+        <div class="feather-btn" onclick="copyID('tgs3rapfimka', 'Brawl Stars ID')">
+          <div class="btn-left">
+            
