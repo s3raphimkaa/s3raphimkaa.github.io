@@ -95,3 +95,145 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
 const c=document.getElementById('sky'),ctx=c.getContext('2d');let w,h,it=[];
 function rz(){w=c.width=window.innerWidth;h=c.height=window.innerHeight}window.addEventListener('resize',rz);rz();
   
+.wing-bg{
+  position:fixed;inset:0;z-index:3;pointer-events:none;
+  display:flex;align-items:center;justify-content:center;opacity:.22;
+  animation:pulseWing 6s ease-in-out infinite;
+}
+.wing-bg svg{width:min(92vw,760px);height:auto;stroke:#16181d;fill:rgba(255,255,255,.4);stroke-width:1.2}
+@keyframes pulseWing{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.panel{
+  position:relative;z-index:10;width:100%;max-width:520px;
+  background:rgba(248,249,251,.76);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:2px solid #16181d;box-shadow:10px 10px 0 #16181d;padding:30px 24px;
+}
+.head{text-align:center;border-bottom:1.5px solid #16181d;padding-bottom:22px;margin-bottom:20px}
+.halo{
+  width:84px;height:20px;border-radius:50%;border:2px solid #16181d;
+  margin:0 auto 14px;box-shadow:0 0 18px #fff;animation:bob 3.5s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+h1{font-family:'Cinzel',serif;font-weight:800;font-size:clamp(1.9rem,6vw,2.7rem);letter-spacing:.06em;text-transform:uppercase}
+.motto{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;margin-top:8px;color:#353942}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.box{border:1.5px solid #16181d;padding:12px 6px;text-align:center;background:rgba(255,255,255,.55)}
+.box span{display:block;font-size:.68rem;opacity:.65;text-transform:uppercase}
+.box b{font-family:'Cormorant Garamond',serif;font-size:1.3rem}
+.list{display:flex;flex-direction:column;gap:12px}
+.act{
+  display:flex;justify-content:space-between;align-items:center;
+  width:100%;padding:16px 18px;border:1.5px solid #16181d;
+  background:#fff;color:#16181d;text-decoration:none;font-family:inherit;
+  font-size:1rem;font-weight:700;cursor:pointer;transition:.18s;
+}
+.act:hover{background:#16181d;color:#fff;transform:translate(-3px,-3px);box-shadow:5px 5px 0 rgba(22,24,29,.35)}
+.act small{font-weight:400;font-size:.78rem;opacity:.75;display:block}
+.note{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:#16181d;color:#fff;padding:10px 24px;font-size:.8rem;letter-spacing:.12em;
+  opacity:0;pointer-events:none;z-index:99;transition:.25s;
+}
+.note.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+  .wing-bg{
+  position:fixed;inset:0;z-index:3;pointer-events:none;
+  display:flex;align-items:center;justify-content:center;opacity:.22;
+  animation:pulseWing 6s ease-in-out infinite;
+}
+.wing-bg svg{width:min(92vw,760px);height:auto;stroke:#16181d;fill:rgba(255,255,255,.4);stroke-width:1.2}
+@keyframes pulseWing{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.panel{
+  position:relative;z-index:10;width:100%;max-width:520px;
+  background:rgba(248,249,251,.76);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:2px solid #16181d;box-shadow:10px 10px 0 #16181d;padding:30px 24px;
+}
+.head{text-align:center;border-bottom:1.5px solid #16181d;padding-bottom:22px;margin-bottom:20px}
+.halo{
+  width:84px;height:20px;border-radius:50%;border:2px solid #16181d;
+  margin:0 auto 14px;box-shadow:0 0 18px #fff;animation:bob 3.5s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+h1{font-family:'Cinzel',serif;font-weight:800;font-size:clamp(1.9rem,6vw,2.7rem);letter-spacing:.06em;text-transform:uppercase}
+.motto{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;margin-top:8px;color:#353942}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.box{border:1.5px solid #16181d;padding:12px 6px;text-align:center;background:rgba(255,255,255,.55)}
+.box span{display:block;font-size:.68rem;opacity:.65;text-transform:uppercase}
+.box b{font-family:'Cormorant Garamond',serif;font-size:1.3rem}
+.list{display:flex;flex-direction:column;gap:12px}
+.act{
+  display:flex;justify-content:space-between;align-items:center;
+  width:100%;padding:16px 18px;border:1.5px solid #16181d;
+  background:#fff;color:#16181d;text-decoration:none;font-family:inherit;
+  font-size:1rem;font-weight:700;cursor:pointer;transition:.18s;
+}
+.act:hover{background:#16181d;color:#fff;transform:translate(-3px,-3px);box-shadow:5px 5px 0 rgba(22,24,29,.35)}
+.act small{font-weight:400;font-size:.78rem;opacity:.75;display:block}
+.note{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:#16181d;color:#fff;padding:10px 24px;font-size:.8rem;letter-spacing:.12em;
+  opacity:0;pointer-events:none;z-index:99;transition:.25s;
+}
+.note.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+  <body>
+<div class="grain"></div>
+<div class="trees"></div>
+<canvas id="fx"></canvas>
+<div class="wing-bg">
+  <svg viewBox="0 0 400 220"><path d="M195,110 C150,20 60,10 10,60 C55,65 90,85 110,105 C65,100 30,115 15,150 C60,145 95,155 120,170 C80,175 50,195 45,215 C95,205 145,175 195,130 M205,110 C250,20 340,10 390,60 C345,65 310,85 290,105 C335,100 370,115 385,150 C340,145 305,155 280,170 C320,175 350,195 355,215 C305,205 255,175 205,130"/></svg>
+</div>
+<main class="panel">
+  <div class="head">
+    <div class="halo"></div>
+    <h1>Обитель Серафима</h1>
+    <p class="motto">«среди тумана и белых облаков»</p>
+  </div>
+  <div class="meta">
+    <div class="box"><span>Имя</span><b>Кирилл</b></div>
+    <div class="box"><span>Возраст</span><b>14</b></div>
+    <div class="box"><span>Страна</span><b>Россия</b></div>
+  </div>
+  <div class="list">
+    <a class="act" href="https://t.me" target="_blank" rel="noopener">
+      <div><small>TELEGRAM</small>@s3raphimka</div><span>↗</span>
+    </a>
+    <a class="act" href="https://tiktok.com" target="_blank" rel="noopener">
+      <div><small>TIKTOK</small>@seraph1mo4ka</div><span>↗</span>
+    </a>
+    <button class="act" type="button" data-c="755308899" data-m="UID GENSHIN СКОПИРОВАН">
+      <div><small>GENSHIN IMPACT</small>755308899</div><span>❐</span>
+    </button>
+    <button class="act" type="button" data-c="tgs3rapfimka" data-m="ТЕГ BRAWL STARS СКОПИРОВАН">
+      <div><small>BRAWL STARS</small>tgs3rapfimka</div><span>❐</span>
+    </button>
+  </div>
+</main>
+<div class="note" id="nt">СКОПИРОВАНО</div>
+<script>
+const nt=document.getElementById('nt');let tm;
+function msg(x){nt.textContent=x;nt.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>nt.classList.remove('on'),2000)}
+document.querySelectorAll('[data-c]').forEach(el=>el.addEventListener('click',async()=>{
+  const v=el.dataset.c,m=el.dataset.m;
+  try{await navigator.clipboard.writeText(v);msg(m)}
+  catch{const i=document.createElement('input');i.value=v;document.body.appendChild(i);i.select();document.execCommand('copy');document.body.removeChild(i);msg(m)}
+}));
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let W,H,pts=[];
+function sz(){W=cv.width=innerWidth;H=cv.height=innerHeight}addEventListener('resize',sz);sz();
+for(let i=0;i<24;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vy:.4+Math.random()*.8,a:Math.random()*6.28,va:(Math.random()-.5)*.02,s:8+Math.random()*12});
+function loop(){
+  cx.clearRect(0,0,W,H);
+  pts.forEach(p=>{
+    p.y+=p.vy;p.x+=Math.sin(p.y*.015)*.45;p.a+=p.va;
+    if(p.y>H+25){p.y=-25;p.x=Math.random()*W}
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.globalAlpha=.45;
+    cx.beginPath();cx.moveTo(-p.s,0);cx.quadraticCurveTo(0,-p.s*.4,p.s,0);cx.quadraticCurveTo(0,p.s*.4,-p.s,0);
+    cx.fillStyle='#fff';cx.fill();cx.strokeStyle='#16181d';cx.lineWidth=.9;cx.stroke();cx.restore();
+  });
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>
