@@ -6,67 +6,96 @@
 <title>Обитель Серафима // био 🪽</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root{--bg1:#0b0c0f;--bg2:#181b21;--bg3:#2d323c;--txt:#eceef2;--mut:#949ba8;--card:rgba(16,18,23,.74);--brd:rgba(220,226,236,.22);--btn:rgba(255,255,255,.04);--hov:rgba(255,255,255,.12)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{min-height:100%;width:100%;overflow-x:hidden;font-family:'Jost',sans-serif;color:var(--txt);background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 48%,var(--bg3) 100%)}
-.grain{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.38;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.55'/%3E%3C/svg%3E")}
-.vignette{position:fixed;inset:0;pointer-events:none;z-index:45;background:radial-gradient(circle at 50% 45%,transparent 40%,rgba(5,6,8,.82) 100%)}
-.sky{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.mist{position:absolute;width:180vw;height:45vh;left:-40vw;filter:blur(48px);opacity:.55;will-change:transform}
-.m1{top:4%;background:radial-gradient(ellipse 35% 55% at 25% 40%,rgba(215,222,232,.32) 0%,transparent 70%),radial-gradient(ellipse 40% 50% at 70% 55%,rgba(180,188,200,.26) 0%,transparent 72%),radial-gradient(ellipse 30% 45% at 50% 30%,rgba(12,14,18,.85) 0%,transparent 75%);animation:d1 38s ease-in-out infinite alternate}
-.m2{top:28%;background:radial-gradient(ellipse 45% 45% at 35% 50%,rgba(228,233,240,.28) 0%,transparent 68%),radial-gradient(ellipse 38% 50% at 78% 40%,rgba(200,206,216,.24) 0%,transparent 70%);animation:d2 46s ease-in-out infinite alternate}
-.m3{bottom:6%;height:38vh;background:radial-gradient(ellipse 60% 60% at 50% 70%,rgba(195,202,214,.25) 0%,transparent 75%);animation:d1 52s ease-in-out infinite alternate-reverse}
-@keyframes d1{0%{transform:translateX(-6%) translateY(0)}100%{transform:translateX(6%) translateY(-12px)}}
-@keyframes d2{0%{transform:translateX(7%) translateY(5px)}100%{transform:translateX(-7%) translateY(-8px)}}
-.forest{position:fixed;bottom:0;left:0;width:100%;height:24vh;z-index:2;pointer-events:none;opacity:.35;filter:blur(3px);background:linear-gradient(180deg,transparent 0%,rgba(11,12,15,.95) 100%),repeating-linear-gradient(90deg,transparent 0px,transparent 28px,rgba(16,18,22,.7) 34px,transparent 42px);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 85%);mask-image:linear-gradient(180deg,transparent 0%,#000 85%)}
-  .stage{position:relative;z-index:10;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 16px}
-.hdr{display:flex;flex-direction:column;align-items:center;margin-bottom:20px;opacity:0;transform:translateY(14px);transition:1s ease}
-.hdr.show{opacity:1;transform:translateY(0)}
-.halo{width:68px;height:18px;border-radius:50%;border:1.5px solid rgba(235,240,248,.68);box-shadow:0 0 16px rgba(235,240,248,.45),inset 0 0 8px rgba(235,240,248,.3);margin-bottom:14px;animation:hf 4.5s ease-in-out infinite}
-@keyframes hf{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.title{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(2rem,6vw,3rem);letter-spacing:.04em;text-align:center;color:#f3f5f8;text-shadow:0 4px 20px rgba(0,0,0,.9),0 0 24px rgba(220,226,236,.28)}
-.sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;letter-spacing:.16em;color:var(--mut);margin-top:4px}
-.card{width:100%;max-width:440px;background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--brd);border-radius:24px;box-shadow:0 24px 55px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.12);padding:26px 22px;position:relative;opacity:0;transform:translateY(20px);transition:1.1s ease .12s}
-.card.show{opacity:1;transform:translateY(0)}
-.card::before{content:"";position:absolute;inset:7px;border-radius:18px;border:1px solid rgba(220,226,236,.1);pointer-events:none}
-.info{display:flex;flex-direction:column;gap:9px}
-.row{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.04)}
-.lbl{font-size:.9rem;color:var(--mut)}
-.val{font-size:1rem;font-weight:500;color:#f3f5f8}
-.div{display:flex;align-items:center;gap:12px;margin:18px 0 16px;color:var(--mut);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
-.div::before,.div::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(215,222,235,.3),transparent)}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.btn{display:flex;align-items:center;gap:10px;padding:11px 12px;background:var(--btn);border:1px solid rgba(215,222,235,.18);border-radius:14px;text-decoration:none;color:var(--txt);cursor:pointer;transition:.25s ease;text-align:left;font-family:inherit}
-.btn:hover{transform:translateY(-2px);background:var(--hov);border-color:rgba(235,242,252,.5);box-shadow:0 8px 20px rgba(0,0,0,.55)}
-.btn:active{transform:scale(.98)}
-.ico{width:34px;height:34px;min-width:34px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(225,232,245,.22);display:flex;align-items:center;justify-content:center;color:#eef1f6}
-.ico svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+body{
+  min-height:100vh;width:100%;overflow-x:hidden;
+  font-family:'Jost',sans-serif;color:#222429;
+  background:linear-gradient(180deg,#eaeced 0%,#d2d5da 55%,#9fa4ad 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 16px;
+}
+.grain{
+  position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.38;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+}
+.forest{
+  position:fixed;bottom:0;left:-5%;width:110%;height:76vh;z-index:1;pointer-events:none;
+  opacity:.34;filter:blur(2.5px);background-repeat:repeat-x;background-position:bottom;background-size:460px 100%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 500 500'%3E%3Cg fill='%23363940'%3E%3Cpolygon points='110,70 40,260 82,260 30,395 78,395 20,500 200,500 142,395 190,395 138,260 180,260'/%3E%3Cpolygon points='380,35 305,245 352,245 290,390 345,390 285,500 475,500 415,390 470,390 408,245 455,245'/%3E%3C/g%3E%3C/svg%3E");
+}
+.fog{
+  position:fixed;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(circle at 50% 35%,rgba(248,249,250,.75) 0%,rgba(212,215,221,.3) 62%,rgba(120,125,134,.45) 100%);
+}
+.wrap{position:relative;z-index:10;width:100%;max-width:430px;display:flex;flex-direction:column;align-items:center}
+.title{
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-size:clamp(2rem,6vw,2.8rem);letter-spacing:.03em;color:#1d1f23;
+  text-align:center;text-shadow:0 2px 14px rgba(255,255,255,.95);
+}
+.sub{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.05rem;letter-spacing:.14em;color:#555963;margin:2px 0 18px;
+}
+.card{
+  width:100%;background:rgba(245,246,248,.68);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(60,64,72,.24);border-radius:18px;
+  box-shadow:0 16px 40px rgba(35,38,45,.18);padding:24px 20px;position:relative;
+}
+.card::before{
+  content:"";position:absolute;inset:6px;border-radius:13px;
+  border:1px dashed rgba(60,64,72,.26);pointer-events:none;
+}
+.row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:8px 10px;border-bottom:1px solid rgba(60,64,72,.14);
+}
+.row:last-of-type{border-bottom:none}
+.lbl{font-size:.9rem;color:#565a64}
+.val{font-size:1rem;font-weight:500;color:#1a1c20}
+.div{
+  display:flex;align-items:center;gap:10px;margin:16px 0 14px;
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.08rem;color:#565a64;
+}
+.div::before,.div::after{content:"";flex:1;height:1px;background:rgba(60,64,72,.22)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.btn{
+  display:flex;align-items:center;gap:9px;padding:10px 11px;
+  background:rgba(255,255,255,.58);border:1px solid rgba(60,64,72,.24);
+  border-radius:12px;text-decoration:none;color:#222429;
+  cursor:pointer;transition:.2s;text-align:left;font-family:inherit;
+}
+.btn:hover{background:rgba(255,255,255,.92);border-color:rgba(35,38,45,.5);transform:translateY(-1px)}
+.ico{
+  width:32px;height:32px;min-width:32px;border-radius:9px;
+  background:rgba(60,64,72,.08);border:1px solid rgba(60,64,72,.18);
+  display:flex;align-items:center;justify-content:center;color:#2b2e35;
+}
+.ico svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .txt{display:flex;flex-direction:column;overflow:hidden}
-.t1{font-size:.74rem;color:var(--mut)}
-.t2{font-size:.9rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;color:#f3f5f8}
-.quote{margin-top:18px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.98rem;color:rgba(175,182,196,.65)}
-.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(18px);background:rgba(18,20,26,.95);color:#f3f5f8;border:1px solid rgba(225,232,245,.4);box-shadow:0 10px 26px rgba(0,0,0,.7);padding:9px 20px;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;z-index:100;transition:.3s ease}
+.t1{font-size:.73rem;color:#565a64}
+.t2{font-size:.89rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.quote{margin-top:16px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.96rem;color:#565a64}
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(16px);
+  background:#222429;color:#f2f3f5;padding:8px 18px;border-radius:999px;
+  font-size:.86rem;opacity:0;pointer-events:none;z-index:100;transition:.25s;
+}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-@media(max-width:440px){.grid{grid-template-columns:1fr}.card{padding:22px 16px}}
+@media(max-width:440px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="grain"></div>
-<div class="vignette"></div>
-<div class="sky"><div class="mist m1"></div><div class="mist m2"></div><div class="mist m3"></div></div>
 <div class="forest"></div>
-<main class="stage">
-  <header class="hdr" id="h">
-    <div class="halo"></div>
-    <h1 class="title">Обитель Серафима</h1>
-    <p class="sub">✦ био 🪽 ✦</p>
-  </header>
-  <section class="card" id="c">
-    <div class="info">
-      <div class="row"><span class="lbl">Имя</span><span class="val">Кирилл</span></div>
-      <div class="row"><span class="lbl">Возраст</span><span class="val">14</span></div>
-      <div class="row"><span class="lbl">Страна</span><span class="val">Россия 🇷🇺</span></div>
-    </div>
+<div class="fog"></div>
+<main class="wrap">
+  <h1 class="title">Обитель Серафима</h1>
+  <p class="sub">био 🪽</p>
+  <section class="card">
+    <div class="row"><span class="lbl">Имя</span><span class="val">Кирилл</span></div>
+    <div class="row"><span class="lbl">Возраст</span><span class="val">14</span></div>
+    <div class="row"><span class="lbl">Страна</span><span class="val">Россия 🇷🇺</span></div>
     <div class="div">Соцсети и игры</div>
     <div class="grid">
       <a class="btn" href="https://t.me" target="_blank" rel="noopener">
@@ -77,25 +106,27 @@ html,body{min-height:100%;width:100%;overflow-x:hidden;font-family:'Jost',sans-s
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></div>
         <div class="txt"><span class="t1">TikTok</span><span class="t2">@seraph1mo4ka</span></div>
       </a>
-      <button class="btn" type="button" data-copy="755308899" data-msg="UID скопирован!">
+      <button class="btn" type="button" data-copy="755308899" data-msg="UID скопирован">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2z"/></svg></div>
         <div class="txt"><span class="t1">Genshin Impact</span><span class="t2">755308899</span></div>
       </button>
-      <button class="btn" type="button" data-copy="tgs3rapfimka" data-msg="Тег скопирован!">
+      <button class="btn" type="button" data-copy="tgs3rapfimka" data-msg="Тег скопирован">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3z"/></svg></div>
         <div class="txt"><span class="t1">Brawl Stars</span><span class="t2">tgs3rapfimka</span></div>
       </button>
     </div>
-    <p class="quote">«среди тумана и серых облаков»</p>
+    <p class="quote">«тишина туманного леса»</p>
   </section>
 </main>
-<div class="toast" id="t">Скопировано!</div>
+<div class="toast" id="t">Скопировано</div>
 <script>
-window.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{document.getElementById('h').classList.add('show');document.getElementById('c').classList.add('show')},100));
 const t=document.getElementById('t');let m;
-function s(x){t.textContent=x;t.classList.add('show');clearTimeout(m);m=setTimeout(()=>t.classList.remove('show'),2200)}
-document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const v=b.dataset.copy,g=b.dataset.msg;try{await navigator.clipboard.writeText(v);s(g)}catch{const i=document.createElement('input');i.value=v;document.body.appendChild(i);i.select();document.execCommand('copy');document.body.removeChild(i);s(g)}}));
+function s(x){t.textContent=x;t.classList.add('show');clearTimeout(m);m=setTimeout(()=>t.classList.remove('show'),2000)}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+  const v=b.dataset.copy,g=b.dataset.msg;
+  try{await navigator.clipboard.writeText(v);s(g)}
+  catch{const i=document.createElement('input');i.value=v;document.body.appendChild(i);i.select();document.execCommand('copy');document.body.removeChild(i);s(g)}
+}));
 </script>
 </body>
-  </html>
-  
+</html>
